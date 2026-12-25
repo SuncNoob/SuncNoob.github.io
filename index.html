@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marko Sun</title>
+<meta name="description" content="Marko Sun builds AI agents that work on real computers. Selected work: WUBOT, Flowerist, yanzi, happywan-auteur and Animal Bar.">
+<style>
+@font-face { font-family: "Rakazo Display"; src: url(fonts/rk-display.woff2) format("woff2"); font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #191917);
+  --card: light-dark(#f7f7f5, #272825);
+  --ink: light-dark(#1c1c18, #e7e7e0);
+  --soft: light-dark(#1c1c18bf, #e7e7e0b3);
+  --line: light-dark(#1c1c1826, #e7e7e026);
+  --ring: light-dark(#0169a6, #4bafee);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 6px; }
+nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+nav div { display: flex; gap: 28px; }
+nav div a { color: var(--soft); }
+nav a:hover { color: var(--ink); }
+h1, h2, h3, p { margin: 0; }
+img { height: auto; }
+h1 { font: 400 clamp(46px, 8vw, 92px)/1 "Rakazo Display", system-ui, sans-serif; letter-spacing: -.01em; max-width: 13ch; text-wrap: balance; }
+header .wrap { padding-block: clamp(36px, 7vw, 84px) clamp(36px, 5vw, 60px); }
+header p { margin-top: 24px; max-width: 54ch; color: var(--soft); font-size: 19px; }
+.lawn { background: #bedb39; }
+.lawn img { display: block; width: min(1000px, 100%); margin-inline: auto; }
+main { padding-block: clamp(64px, 9vw, 120px); display: grid; gap: clamp(72px, 10vw, 136px); }
+h2 { font-size: clamp(30px, 4vw, 42px); line-height: 1.1; letter-spacing: -.02em; font-weight: 600; }
+h3 { font-size: 21px; line-height: 1.25; font-weight: 600; }
+.big { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.big.flip { grid-template-columns: 5fr 7fr; }
+.big.flip .shot { order: 2; }
+.shot { display: block; border-radius: 18px; overflow: hidden; background: #f7f7f5; }
+.shot img { display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; transition: transform .7s var(--ease); }
+a.shot:hover img { transform: scale(1.02); }
+.shot.arm img { aspect-ratio: 5 / 4; mix-blend-mode: multiply; }
+.big p { margin-top: 18px; color: var(--soft); }
+.go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; font-weight: 500; }
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 32px; margin: 26px 0 0; }
+.facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+dt { color: var(--soft); font-size: 14px; line-height: 1.35; }
+dd { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; }
+figure { margin: 0; grid-column: 1 / -1; }
+figure img { display: block; width: 100%; border-radius: 12px; }
+figcaption { margin-top: 12px; color: var(--soft); font-size: 14px; }
+.small { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 32px; }
+.small .shot { margin-bottom: 20px; }
+.small .shot img { aspect-ratio: 4 / 3; }
+.small p { margin-top: 8px; color: var(--soft); font-size: 16px; }
+.small .go { margin-top: 6px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 40px; padding-block: 44px 64px; position: relative; }
+footer .wrap::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: linear-gradient(to right, var(--line) 60%, transparent); }
+footer p { max-width: 58ch; color: var(--soft); }
+@media (max-width: 800px) {
+  .big, .big.flip { grid-template-columns: 1fr; }
+  .big.flip .shot { order: 0; }
+  .small { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) { .facts { gap: 8px 20px; } dd { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shot img { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" id="top"><strong>Marko Sun</strong></a>
+    <div><a href="#work">Work</a><a href="https://github.com/SuncNoob">GitHub</a></div>
+  </nav>
+  <div class="wrap">
+    <h1>I build agents that finish the job</h1>
+    <p>They work on real computers, check each other, and hand back something you can use. Before this I spent ten years bringing cloud and data products to large companies in Japan and China.</p>
+  </div>
+  <div class="lawn"><img src="img/lawn.svg" width="700" height="320" alt=""></div>
+</header>
+
+<main class="wrap" id="work">
+  <article class="big">
+    <a class="shot arm" href="https://rakazo.com.cn" aria-label="Open WUBOT"><img src="img/arm.webp" width="1500" height="1200" alt="Render of a white and orange six-axis desktop robot arm"></a>
+    <div>
+      <h2>WUBOT</h2>
+      <p>Teams of AI bots, each with its own cloud computer. One sentence went in, and this robot arm design came out. Different bots drew it, reviewed it, and sent parts back when the assembly was too heavy.</p>
+      <dl class="facts">
+        <div><dt>brief to delivery</dt><dd>33 min</dd></div>
+        <div><dt>bots</dt><dd>23</dd></div>
+        <div><dt>human steps</dt><dd>0</dd></div>
+      </dl>
+      <a class="go" href="https://rakazo.com.cn">rakazo.com.cn</a>
+    </div>
+    <figure>
+      <img src="img/wall.webp" width="2400" height="1091" loading="lazy" alt="Twenty cloud computer screens, each showing a drawing and the part a bot modelled from it">
+      <figcaption>Twenty bots at work on 25 December 2026, one computer each. The arm passed its checks in simulation and has not been built. WUBOT extends the open-source <a href="https://github.com/elie222/rakazo">Rakazo</a>.</figcaption>
+    </figure>
+  </article>
+
+  <article class="big flip">
+    <a class="shot" href="https://flowerist.org" aria-label="Open Flowerist"><img src="img/flowerist.jpg" width="1440" height="900" loading="lazy" alt="Flowerist’s opening screen, filled with cut-out flowers"></a>
+    <div>
+      <h2>Flowerist</h2>
+      <p>A flower-arranging studio in the browser. Place, prune and light real stems at true scale, then hand the draft to an image model for the photograph.</p>
+      <dl class="facts">
+        <div><dt>plant families</dt><dd>78</dd></div>
+        <div><dt>poses</dt><dd>171</dd></div>
+        <div><dt>vessels</dt><dd>31</dd></div>
+      </dl>
+      <a class="go" href="https://flowerist.org">flowerist.org</a>
+    </div>
+  </article>
+
+  <div class="small">
+    <article>
+      <div class="shot"><img src="img/yanzi.jpg" width="900" height="675" loading="lazy" alt="Drawing of a blue swallow filling in a spreadsheet"></div>
+      <h3>yanzi</h3>
+      <p>A swallow on the Windows taskbar. Write one sentence and it operates the computer for you.</p>
+      <a class="go" href="https://github.com/SuncNoob/yanzi">Source</a>
+    </article>
+    <article>
+      <div class="shot"><img src="img/sheep-moon.jpg" width="1920" height="360" loading="lazy" style="object-position: 0 50%" alt="A felt sheep in a red scarf reading by moonlight"></div>
+      <h3>happywan-auteur</h3>
+      <p>A director’s sheet for AI video. It checks every shot before you pay for one.</p>
+      <a class="go" href="https://github.com/SuncNoob/happywan-auteur">Source</a>
+    </article>
+    <article>
+      <div class="shot"><img src="img/bar.webp" width="900" height="1035" loading="lazy" alt="A 3D Beijing courtyard bar at dusk with ginkgo trees and string lights"></div>
+      <h3>Animal Bar</h3>
+      <p>A Beijing courtyard bar run by animals. Walk in, pick a song, and talk to whoever is there.</p>
+      <a class="go" href="https://bar.rakazo.com.cn">Come in</a>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Previously at Alibaba Cloud, Volcano Engine and IBM. I work in English, Japanese and Chinese.</p>
+    <a class="go" href="https://github.com/SuncNoob">github.com/SuncNoob</a>
+  </div>
+</footer>
+</body>
+</html>
